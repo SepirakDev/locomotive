@@ -27,6 +27,8 @@ type logRecord struct {
 	ObservedTimeUnixNano string      `json:"observedTimeUnixNano"`
 	SeverityNumber       int         `json:"severityNumber"`
 	SeverityText         string      `json:"severityText"`
+	TraceID              string      `json:"traceId,omitempty"`
+	SpanID               string      `json:"spanId,omitempty"`
 	Body                 body        `json:"body"`
 	Attributes           []attribute `json:"attributes,omitempty"`
 }

@@ -1,0 +1,11 @@
+# Sepirak fork
+
+This is brody192/locomotive 0.6.6 with one patch, published as `ghcr.io/sepirakdev/locomotive`. Our Railway forwarders that send logs to PostHog run this image.
+
+The patch: in `otel_http` mode, when a JSON log line has a top-level `trace_id` (32 hex) and `span_id` (16 hex), the forwarder copies them into the OTLP log record's `traceId` and `spanId`. PostHog only links a log to a trace through those two fields. The original `trace_id`/`span_id` attributes stay on the record, and lines without them (or with an all-zero or non-hex id) go out exactly as before.
+
+Branches: `sepirak` is the default branch and holds 0.6.6 + our changes. Bump `SEPIRAK_VERSION` with each change, a push to `sepirak` publishes that tag and `sha-<short sha>`.
+
+Rolling back a forwarder: set its Railway image back to `ghcr.io/brody192/locomotive:0.6.6` and redeploy.
+
+Updating from upstream: merge the new upstream tag into `sepirak`, keep the patch, set `SEPIRAK_VERSION` to `<upstream version>-sepirak.1`.

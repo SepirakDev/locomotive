@@ -15,19 +15,31 @@ func EnvironmentLogsOtel(logs []environment_logs.EnvironmentLogWithMetadata) ([]
 		timestamp := cmp.Or(reconstructor.TryExtractTimestamp(log), log.Log.Timestamp)
 
 		var logAttrs []attribute
+		var traceID, spanID string
 		for _, a := range log.Log.Attributes {
 			if reconstructor.IsCommonTimeStampAttribute(a.Key) {
 				continue
 			}
 			v, _ := reconstructor.DecodeJSONString(a.Value)
 			logAttrs = append(logAttrs, stringAttribute(a.Key, v))
+
+			switch a.Key {
+			case traceIDAttribute:
+				traceID = v
+			case spanIDAttribute:
+				spanID = v
+			}
 		}
+
+		traceID, spanID = traceContext(traceID, spanID)
 
 		return logRecord{
 			TimeUnixNano:         strconv.FormatInt(timestamp.UnixNano(), 10),
 			ObservedTimeUnixNano: nowNano,
 			SeverityNumber:       getSeverityNumber(log.Log.Severity),
 			SeverityText:         log.Log.Severity,
+			TraceID:              traceID,
+			SpanID:               spanID,
 			Body:                 body{StringValue: util.StripAnsi(log.Log.Message)},
 			Attributes:           logAttrs,
 		}
