@@ -9,6 +9,7 @@ type Token string
 
 type GraphQLClient struct {
 	AuthToken           Token
+	IsProjectToken      bool
 	BaseSubscriptionURL string
 	BaseURL             string
 	Client              *graphql.Client
