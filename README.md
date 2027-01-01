@@ -44,9 +44,20 @@ Configuration is done through environment variables. See explanation and example
 
     - Both the older UUID tokens and the prefixed tokens Railway now issues work.
     - Account tokens (`rlwy_acct_…`) and workspace tokens (`rlwy_wksp_…`) work.
-    - Project-level tokens do not work.
+    - Project tokens only work with `LOCOMOTIVE_RAILWAY_API_KEY_IS_PROJECT_TOKEN=true`.
 
     Generate a [Railway API Token](https://railway.com/account/tokens)
+
+    </br>
+
+- `LOCOMOTIVE_RAILWAY_API_KEY_IS_PROJECT_TOKEN` - Whether `LOCOMOTIVE_RAILWAY_API_KEY` is a project token.
+
+    **Optional**.
+
+    - Default: `false`.
+    - A project token only opens one environment of one project, so make it for the environment that Locomotive reads.
+
+    Generate one in the project's settings, under Tokens.
 
     </br>
 

@@ -12,6 +12,7 @@ import (
 // and the arguments can't be passed in the wrong order.
 type (
 	authTokenParam           struct{ v Token }
+	isProjectTokenParam      struct{ v bool }
 	baseURLParam             struct{ v string }
 	baseSubscriptionURLParam struct{ v string }
 )
@@ -19,6 +20,9 @@ type (
 // AuthToken is the Railway API token the client authenticates with, as returned by
 // ParseToken.
 func AuthToken(token Token) authTokenParam { return authTokenParam{token} }
+
+// IsProjectToken says whether AuthToken only opens one environment of one project.
+func IsProjectToken(is bool) isProjectTokenParam { return isProjectTokenParam{is} }
 
 // BaseURL is the GraphQL HTTP endpoint.
 func BaseURL(url string) baseURLParam { return baseURLParam{url} }
@@ -31,6 +35,7 @@ func BaseSubscriptionURL(url string) baseSubscriptionURLParam { return baseSubsc
 // of order.
 func NewClient(
 	authToken authTokenParam,
+	isProjectToken isProjectTokenParam,
 	baseURL baseURLParam,
 	baseSubscriptionURL baseSubscriptionURLParam,
 ) (*GraphQLClient, error) {
@@ -40,13 +45,15 @@ func NewClient(
 
 	httpClient := &http.Client{
 		Transport: &authedTransport{
-			token:   authToken.v,
-			wrapped: http.DefaultTransport,
+			token:          authToken.v,
+			isProjectToken: isProjectToken.v,
+			wrapped:        http.DefaultTransport,
 		},
 	}
 
 	gqlClient := &GraphQLClient{
 		AuthToken:           authToken.v,
+		IsProjectToken:      isProjectToken.v,
 		BaseURL:             baseURL.v,
 		BaseSubscriptionURL: baseSubscriptionURL.v,
 	}

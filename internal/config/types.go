@@ -29,9 +29,10 @@ type WebhookConfig struct {
 }
 
 type config struct {
-	RailwayApiKey railway.Token `env:"RAILWAY_API_KEY,required,notEmpty"`
-	EnvironmentId uuid.UUID     `env:"ENVIRONMENT_ID,required,notEmpty"`
-	ServiceIds    []uuid.UUID   `env:"SERVICE_IDS,required,notEmpty"`
+	RailwayApiKey               railway.Token `env:"RAILWAY_API_KEY,required,notEmpty"`
+	RailwayApiKeyIsProjectToken bool          `env:"RAILWAY_API_KEY_IS_PROJECT_TOKEN" envDefault:"false"`
+	EnvironmentId               uuid.UUID     `env:"ENVIRONMENT_ID,required,notEmpty"`
+	ServiceIds                  []uuid.UUID   `env:"SERVICE_IDS,required,notEmpty"`
 
 	WebhookUrl        url.URL           `env:"WEBHOOK_URL,required,notEmpty"`
 	AdditionalHeaders AdditionalHeaders `env:"ADDITIONAL_HEADERS"`
